@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Help - EcoMart</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f6fbf6;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      padding-bottom: 80px;
+      color: #2e7d32;
+    }
+
+    .navbar-top {
+      background-color: #9ccc65;
+      padding: 10px 20px;
+      color: white;
+      font-weight: 500;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .navbar-top .brand {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .navbar-top .slogan {
+      font-size: 12px;
+      font-style: italic;
+    }
+
+    .faq-section {
+      margin: 30px 20px;
+    }
+
+    .faq-question {
+      background-color: white;
+      border-radius: 12px;
+      padding: 15px 20px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: transform 0.2s;
+      cursor: pointer;
+      font-weight: 500;
+      color: #2e7d32;
+    }
+
+    .faq-question:hover {
+      transform: scale(1.02);
+      background-color: #f0fdf4;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: white;
+      border-top: 1px solid #ddd;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0;
+    }
+
+    .bottom-nav a {
+      text-align: center;
+      font-size: 12px;
+      color: #555;
+      text-decoration: none;
+    }
+
+    .bottom-nav a.active {
+      color: #2e7d32;
+      font-weight: bold;
+    }
+
+    .bottom-nav i {
+      font-size: 20px;
+      display: block;
+      margin-bottom: 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <div class="navbar-top d-flex justify-content-between align-items-center">
+    <div id="profileName">👤 Guest</div>
+    <div class="text-center">
+      <div class="brand">EcoMart 🌿</div>
+      <div class="slogan">SHOP GREEN AND LIVE CLEAN</div>
+    </div>
+    <div>
+      <i class="bi bi-heart-fill me-3" style="cursor:pointer;" onclick="goToPage('wishlist.html')"></i>
+      <i class="bi bi-basket-fill" style="cursor:pointer;" onclick="goToPage('cart.html')"></i>
+    </div>
+  </div>
+
+  <!-- Help Section -->
+  <div class="faq-section">
+    <h3 class="text-center mb-4" style="font-weight:bold;">Help & Frequently Asked Questions</h3>
+
+    <div class="faq-question" onclick="openAnswer('track-order')">
+      🛒 How can I track my order?
+    </div>
+
+    <div class="faq-question" onclick="openAnswer('cancel-order')">
+      🚫 How can I cancel my order?
+    </div>
+
+    <div class="faq-question" onclick="openAnswer('payment-methods')">
+      💳 What payment methods do you accept?
+    </div>
+
+    <div class="faq-question" onclick="openAnswer('return-replace')">
+      ♻️ How do I return or replace a product?
+    </div>
+
+    <div class="faq-question" onclick="openAnswer('damaged-product')">
+      📦 What if I receive a damaged product?
+    </div>
+
+  </div>
+
+  <!-- Bottom Navbar -->
+  <div class="bottom-nav">
+    <a href="home.html">
+      <i class="bi bi-house-fill"></i> Home
+    </a>
+    <a href="categories.html">
+      <i class="bi bi-grid-fill"></i> Categories
+    </a>
+    <a href="orders.html">
+      <i class="bi bi-box-seam"></i> My Orders
+    </a>
+    <a href="help.html" class="active">
+      <i class="bi bi-question-circle-fill"></i> Help
+    </a>
+    <a href="account.html">
+      <i class="bi bi-person-fill"></i> Account
+    </a>
+  </div>
+
+  <script>
+    const userInfo = JSON.parse(sessionStorage.getItem('userInfo'));
+    if(userInfo){
+      document.getElementById('profileName').innerText = "👤 " + userInfo.name;
+    }
+
+    function goToPage(page){
+      window.location.href = page;
+    }
+
+    function openAnswer(id){
+      window.location.href = `help-answer.html?id=${id}`;
+    }
+  </script>
+
+</body>
+</html>
